@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Estratégica — Xperience MTY</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --purple: #6B4FE0;
+    --purple-light: #9B85F0;
+    --purple-dim: #1e1630;
+    --green: #4FCEAA;
+    --orange: #FF6B35;
+    --gray: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* TYPOGRAPHY */
+  .display { font-family: 'Unbounded', sans-serif; }
+  h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; }
+  h3 { font-family: 'Unbounded', sans-serif; font-size: 0.95rem; font-weight: 400; }
+  p { font-weight: 300; color: rgba(245,242,238,0.75); }
+  strong { font-weight: 500; color: var(--white); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 6rem 0; }
+  .label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(107,79,224,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,206,170,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(107,79,224,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 0.1em;
+    color: var(--purple-light);
+    margin-bottom: 2.5rem;
+    width: fit-content;
+  }
+  .cover-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .cover h1 { margin-bottom: 1.5rem; }
+  .cover h1 em { color: var(--purple-light); font-style: normal; }
+  .cover-sub { font-size: 1.1rem; max-width: 560px; margin-bottom: 3rem; }
+  .cover-meta { display: flex; gap: 3rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+  .cover-meta div span { display: block; font-size: 0.7rem; font-family: 'Unbounded', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .cover-meta div strong { font-size: 1rem; color: var(--white); }
+
+  /* DIVIDER */
+  .section-divider { height: 1px; background: var(--border); }
+
+  /* PROBLEMA */
+  .problema-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; background: var(--border); }
+  .problema-item { background: var(--black); padding: 2rem; }
+  .problema-num { font-family: 'Unbounded', sans-serif; font-size: 3rem; font-weight: 900; color: var(--purple-dim); line-height: 1; margin-bottom: 1rem; }
+  .problema-item h3 { font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--white); }
+  .problema-item p { font-size: 0.85rem; }
+
+  /* ENFOQUE */
+  .enfoque-intro { max-width: 600px; margin-bottom: 4rem; }
+  .enfoque-intro p { font-size: 1.1rem; }
+  .pilares { display: flex; flex-direction: column; gap: 1.5px; background: var(--border); }
+  .pilar { background: var(--black); display: grid; grid-template-columns: 80px 1fr 1fr; gap: 2rem; padding: 2.5rem; align-items: start; transition: background 0.2s; }
+  .pilar:hover { background: #111; }
+  .pilar-idx { font-family: 'Unbounded', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.15em; color: var(--gray); padding-top: 4px; }
+  .pilar h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .pilar p { font-size: 0.9rem; }
+  .pilar-tag { display: inline-block; font-size: 0.65rem; font-family: 'Unbounded', sans-serif; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 100px; margin-top: 0.75rem; }
+  .tag-purple { background: rgba(107,79,224,0.15); color: var(--purple-light); }
+  .tag-green { background: rgba(79,206,170,0.12); color: var(--green); }
+  .tag-orange { background: rgba(255,107,53,0.12); color: var(--orange); }
+
+  /* SERIE */
+  .serie-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  .serie-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+  .serie-title em { color: var(--purple-light); font-style: normal; }
+  .episodios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .episodio { background: var(--black); padding: 2rem 1.5rem; }
+  .ep-num { font-family: 'Unbounded', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gray); margin-bottom: 1.25rem; }
+  .episodio h3 { font-size: 0.9rem; margin-bottom: 0.75rem; line-height: 1.4; }
+  .episodio p { font-size: 0.82rem; margin-bottom: 1rem; }
+  .ep-formato { font-size: 0.72rem; color: var(--gray); border-top: 1px solid var(--border); padding-top: 0.75rem; font-style: italic; }
+
+  /* CANALES */
+  .canales-intro { margin-bottom: 3rem; max-width: 550px; }
+  .canales-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px; background: var(--border); margin-bottom: 3rem; }
+  .canal { background: var(--black); padding: 2rem; }
+  .canal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
+  .canal-name { font-family: 'Unbounded', sans-serif; font-size: 0.85rem; font-weight: 700; }
+  .canal-freq { font-size: 0.7rem; font-family: 'Unbounded', sans-serif; color: var(--purple-light); letter-spacing: 0.05em; }
+  .canal p { font-size: 0.85rem; margin-bottom: 1rem; }
+  .canal-tipos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tipo { font-size: 0.68rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; color: rgba(245,242,238,0.6); }
+
+  /* CALENDARIO */
+  .cal-intro { margin-bottom: 3rem; }
+  .semana { margin-bottom: 3rem; }
+  .semana-label { font-family: 'Unbounded', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .dia { background: var(--black); padding: 1.25rem; }
+  .dia-name { font-family: 'Unbounded', sans-serif; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.5rem; }
+  .dia-content { font-size: 0.82rem; color: var(--white); margin-bottom: 0.3rem; }
+  .dia-canal { font-size: 0.7rem; color: var(--purple-light); }
+
+  /* PROCESO */
+  .proceso-steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 60px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Unbounded', sans-serif; font-size: 0.65rem; color: var(--gray); padding-top: 4px; }
+  .step h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.875rem; }
+  .step-badge { display: inline-block; font-size: 0.65rem; background: rgba(79,206,170,0.1); color: var(--green); border-radius: 4px; padding: 2px 8px; margin-top: 0.5rem; }
+
+  /* NO INCLUYE */
+  .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .scope-list { list-style: none; }
+  .scope-list li { font-size: 0.875rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 1rem; align-items: flex-start; }
+  .scope-list li::before { flex-shrink: 0; font-family: 'Unbounded', sans-serif; font-size: 0.65rem; padding-top: 4px; }
+  .incluye li::before { content: '✓'; color: var(--green); }
+  .excluye li::before { content: '→'; color: var(--gray); }
+  .scope h3 { margin-bottom: 1.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+  /* PRECIOS */
+  .pricing-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--border); margin-top: 3rem; }
+  .plan { background: var(--black); padding: 3rem 2.5rem; }
+  .plan.featured { background: var(--purple-dim); }
+  .plan-tag { font-family: 'Unbounded', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: block; }
+  .plan .plan-tag { color: var(--gray); }
+  .plan.featured .plan-tag { color: var(--purple-light); }
+  .plan-name { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 2rem; }
+  .plan-price { font-family: 'Unbounded', sans-serif; font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 0.5rem; }
+  .plan .plan-price { color: var(--white); }
+  .plan.featured .plan-price { color: var(--purple-light); }
+  .plan-period { font-size: 0.8rem; color: var(--gray); margin-bottom: 2.5rem; }
+  .plan-features { list-style: none; }
+  .plan-features li { font-size: 0.85rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.75rem; }
+  .plan.featured .plan-features li { border-color: rgba(255,255,255,0.08); }
+  .plan-features li::before { content: '—'; color: var(--purple-light); flex-shrink: 0; }
+  .price-note { margin-top: 2rem; padding: 1.5rem; background: rgba(79,206,170,0.05); border: 1px solid rgba(79,206,170,0.15); border-radius: 4px; }
+  .price-note p { font-size: 0.85rem; color: rgba(79,206,170,0.8); }
+
+  /* METRICAS */
+  .metricas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); margin-top: 3rem; }
+  .metrica { background: var(--black); padding: 2rem; }
+  .metrica-periodo { font-family: 'Unbounded', sans-serif; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 1.5rem; display: block; }
+  .metrica h3 { font-size: 0.85rem; margin-bottom: 1rem; }
+  .metrica ul { list-style: none; }
+  .metrica ul li { font-size: 0.8rem; color: rgba(245,242,238,0.6); padding: 0.3rem 0; padding-left: 1rem; position: relative; }
+  .metrica ul li::before { content: '·'; position: absolute; left: 0; color: var(--purple-light); }
+
+  /* CIERRE */
+  .cierre { text-align: center; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+  .cierre::before {
+    content: 'X';
+    font-family: 'Unbounded', sans-serif;
+    font-size: 40vw;
+    font-weight: 900;
+    color: rgba(107,79,224,0.04);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .cierre h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+  .cierre p { max-width: 480px; margin-bottom: 3rem; }
+  .cierre-contact { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+  .contact-item { text-align: left; }
+  .contact-item span { display: block; font-size: 0.65rem; font-family: 'Unbounded', sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .contact-item strong { font-size: 0.9rem; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .cover::before, .cover::after, .cierre::before { display: none; }
+  }
+
+  @media (max-width: 680px) {
+    .problema-grid, .episodios, .canales-grid, .pricing-wrap, .metricas-grid, .scope { grid-template-columns: 1fr; }
+    .pilar { grid-template-columns: 1fr; }
+    .dias { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 1.5rem; }
+    .serie-header { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="cover">
+  <div class="container">
+    <div class="cover-tag">Propuesta estratégica de contenido · 2025</div>
+    <h1>Comunicar<br>la <em>experiencia</em><br>es el show.</h1>
+    <p class="cover-sub">Una estrategia de contenido diseñada para posicionar a Xperience MTY como la productora de referencia en el norte de México.</p>
+    <div class="cover-meta">
+      <div>
+        <span>Para</span>
+        <strong>Xperience MTY</strong>
+      </div>
+      <div>
+        <span>Modalidad</span>
+        <strong>Retención mensual</strong>
+      </div>
+      <div>
+        <span>Inicio</span>
+        <strong>Disponible de inmediato</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EL PROBLEMA -->
+<section>
+  <div class="container">
+    <span class="label">El diagnóstico</span>
+    <h2>Xperience produce<br>experiencias memorables.<br>Nadie lo sabe.</h2>
+    <div class="problema-grid">
+      <div class="problema-item">
+        <div class="problema-num">01</div>
+        <h3>Invisibilidad de marca</h3>
+        <p>Los eventos se recuerdan, pero la empresa detrás de ellos no. El cliente brilla; Xperience queda en los créditos.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">02</div>
+        <h3>El proceso no existe para nadie</h3>
+        <p>La logística, creatividad y ejecución son tan espectaculares como el resultado — y eso nunca se ha contado.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">03</div>
+        <h3>Sin posición como expertos</h3>
+        <p>Xperience tiene criterio de industria. Ese conocimiento no está generando autoridad ni atrayendo nuevos clientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ENFOQUE -->
+<section>
+  <div class="container">
+    <span class="label">La estrategia</span>
+    <div class="enfoque-intro">
+      <h2>Cuatro pilares.<br>Un solo objetivo: posicionamiento.</h2>
+      <p style="margin-top:1.5rem">No es gestión de redes. Es construir la narrativa de una empresa que merece ser reconocida como lo que es: la mejor productora de experiencias del norte.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar">
+        <div class="pilar-idx">PILAR 01</div>
+        <div>
+          <h3>Identidad y familia</h3>
+          <span class="pilar-tag tag-orange">Quiénes somos</span>
+        </div>
+        <div>
+          <p>La historia detrás de Xperience: una empresa familiar que construye con pasión y obsesión por el detalle. Cada experiencia tiene un porqué — y ese porqué empieza con las personas que la crean. Contenido en cámara con el equipo, cercano y auténtico.</p>
+        </div>
+      </div>
+      <div class="pilar">
+        <div class="pilar-idx">PILAR 02</div>
+        <div>
+          <h3>Detrás del escenario</h3>
+          <span class="pilar-tag tag-purple">Behind the scenes</span>
+        </div>
+        <div>
+          <p>El making-of como contenido premium. Bocetos, construcción, logística, momentos de caos y decisiones de último minuto. El proceso es tan interesante como el evento — y nadie lo está mostrando.</p>
+        </div>
+      </div>
+      <div class="pilar">
+        <div class="pilar-idx">PILAR 03</div>
+        <div>
+          <h3>El resultado</h3>
+          <span class="pilar-tag tag-green">Showcase</span>
+        </div>
+        <div>
+          <p>Cobertura estratégica de cada proyecto. No solo fotos bonitas — contenido que muestra el impacto, la escala y la emoción del producto final. El portafolio vivo de Xperience.</p>
+        </div>
+      </div>
+      <div class="pilar">
+        <div class="pilar-idx">PILAR 04</div>
+        <div>
+          <h3>Hablemos de...</h3>
+          <span class="pilar-tag tag-orange">Serie de opinión</span>
+        </div>
+        <div>
+          <p>El equipo opina, analiza y comparte perspectiva profesional sobre shows, conciertos y eventos de la industria. Contenido de autoridad que construye comunidad y posición de expertos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERIE HABLEMOS DE -->
+<section>
+  <div class="container">
+    <div class="serie-header">
+      <div>
+        <span class="label">Serie estrella</span>
+        <h2 class="serie-title"><em>Hablemos<br>de...</em></h2>
+      </div>
+      <p>Un formato propio que convierte el expertise de Xperience en contenido recurrente, atractivo y de alto impacto — sin depender de que haya un evento activo.</p>
+    </div>
+    <div class="episodios">
+      <div class="episodio">
+        <div class="ep-num">EPISODIO TIPO A</div>
+        <h3>Opinión profesional</h3>
+        <p>El equipo reacciona a un concierto, show o evento reciente. ¿Qué hicieron bien? ¿Qué hubieran hecho diferente? Corto, directo y con criterio real de industria.</p>
+        <div class="ep-formato">2–3 min · grabado en oficina · guión estructurado</div>
+      </div>
+      <div class="episodio">
+        <div class="ep-num">EPISODIO TIPO B</div>
+        <h3>Breakdown técnico</h3>
+        <p>"¿Cómo hicieron eso?" — Xperience analiza la producción de un evento famoso: escenografía, iluminación, logística. Educativo, sorprendente y muy shareable.</p>
+        <div class="ep-formato">3–5 min · formato educativo · alto reach orgánico</div>
+      </div>
+      <div class="episodio">
+        <div class="ep-num">EPISODIO TIPO C</div>
+        <h3>La historia que nadie vio</h3>
+        <p>Anécdotas reales: algo que salió mal, una decisión imposible, un momento de improvisación total. Humaniza la marca y genera una conexión genuina con la audiencia.</p>
+        <div class="ep-formato">2–4 min · storytelling · alto engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CANALES -->
+<section>
+  <div class="container">
+    <span class="label">Canales de comunicación</span>
+    <h2>Cada plataforma,<br>una estrategia distinta.</h2>
+    <div class="canales-intro" style="margin-top:1.5rem">
+      <p>El mismo evento genera contenido diferente según el canal. No se trata de publicar lo mismo en todos lados, sino de hablar el idioma de cada plataforma.</p>
+    </div>
+    <div class="canales-grid">
+      <div class="canal">
+        <div class="canal-header">
+          <div class="canal-name">Instagram</div>
+          <div class="canal-freq">Principal</div>
+        </div>
+        <p>El escaparate visual de Xperience. Aquí viven los resultados espectaculares, el BTS curado y los episodios de "Hablemos de..." en formato Reels. Es el canal de primera impresión para clientes potenciales.</p>
+        <div class="canal-tipos">
+          <span class="tipo">Reels BTS</span>
+          <span class="tipo">Carruseles de proyecto</span>
+          <span class="tipo">Stories de proceso</span>
+          <span class="tipo">Serie Hablemos de...</span>
+        </div>
+      </div>
+      <div class="canal">
+        <div class="canal-header">
+          <div class="canal-name">TikTok</div>
+          <div class="canal-freq">Alcance orgánico</div>
+        </div>
+        <p>El canal de descubrimiento. Aquí el contenido puede explotar sin historial de seguidores. El BTS rápido, las reacciones de la serie y los momentos inesperados del evento funcionan naturalmente en este formato.</p>
+        <div class="canal-tipos">
+          <span class="tipo">BTS express (30–60 seg)</span>
+          <span class="tipo">Hablemos de... cortos</span>
+          <span class="tipo">Timelapse de construcción</span>
+        </div>
+      </div>
+      <div class="canal">
+        <div class="canal-header">
+          <div class="canal-name">LinkedIn</div>
+          <div class="canal-freq">Clientes B2B</div>
+        </div>
+        <p>El canal de negocios. Aquí Xperience habla directamente con directores de marketing, coordinadores de eventos y empresas que contratan producción. Casos de éxito, datos y perspectiva de industria.</p>
+        <div class="canal-tipos">
+          <span class="tipo">Casos de éxito</span>
+          <span class="tipo">Perspectiva de industria</span>
+          <span class="tipo">Logros y proyectos clave</span>
+        </div>
+      </div>
+      <div class="canal">
+        <div class="canal-header">
+          <div class="canal-name">YouTube</div>
+          <div class="canal-freq">Archivo y SEO</div>
+        </div>
+        <p>El repositorio de largo plazo. Las versiones completas de "Hablemos de..." y los mini documentales de proyectos viven aquí. Genera búsqueda orgánica y da credibilidad cuando un prospecto investiga antes de contratar.</p>
+        <div class="canal-tipos">
+          <span class="tipo">Episodios completos</span>
+          <span class="tipo">Mini documentales</span>
+          <span class="tipo">Highlight de eventos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CALENDARIO MES 1 -->
+<section>
+  <div class="container">
+    <span class="label">Plan de contenido · Mes 1</span>
+    <h2>Así arranca<br>el primer mes.</h2>
+    <div class="cal-intro" style="margin-top:1.5rem">
+      <p>El primer mes es de presentación y contexto. Usamos proyectos anteriores para mostrar quiénes son, cómo piensan y qué los hace diferentes. Tres publicaciones por semana, cada una con un propósito claro.</p>
+    </div>
+
+    <div class="semana">
+      <div class="semana-label">Semana 1 — Presentación de marca</div>
+      <div class="dias">
+        <div class="dia">
+          <div class="dia-name">Publicación 1</div>
+          <div class="dia-content">"Somos Xperience" — Video de identidad. El equipo se presenta: quiénes son, de dónde vienen, por qué hacen lo que hacen. Cálido, directo, humano.</div>
+          <div class="dia-canal">Instagram Reels + TikTok</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 2</div>
+          <div class="dia-content">Una experiencia no es una pantalla — carrusel filosófico explicando que cada elemento de un evento tiene un porqué: la luz, el recorrido, el sonido, el detalle.</div>
+          <div class="dia-canal">Instagram carrusel + LinkedIn</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 3</div>
+          <div class="dia-content">Throwback de un proyecto anterior — resultado final impactante con contexto mínimo. "Esto lo hicimos." Dejar que el trabajo hable.</div>
+          <div class="dia-canal">Instagram + TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semana">
+      <div class="semana-label">Semana 2 — Primer proyecto a fondo</div>
+      <div class="dias">
+        <div class="dia">
+          <div class="dia-name">Publicación 4</div>
+          <div class="dia-content">"Hablemos de..." — Primer episodio. Los hijos analizan un evento o show reciente de la industria desde su perspectiva profesional. Grabado en oficina.</div>
+          <div class="dia-canal">Instagram Reels + TikTok + YouTube</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 5</div>
+          <div class="dia-content">BTS de un proyecto anterior — fotos y video del proceso de construcción o instalación. "Así se ve por dentro lo que tú solo ves terminado."</div>
+          <div class="dia-canal">Instagram carrusel + Stories</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 6</div>
+          <div class="dia-content">Detalle obsesivo — zoom a un elemento específico del proyecto: una unión, una textura, un efecto de luz. Texto: "Esto lo nota quien lo busca. Nosotros siempre lo buscamos."</div>
+          <div class="dia-canal">Instagram + TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semana">
+      <div class="semana-label">Semana 3 — Identidad y valores</div>
+      <div class="dias">
+        <div class="dia">
+          <div class="dia-name">Publicación 7</div>
+          <div class="dia-content">Video de equipo y familia — se habla de cómo es trabajar juntos, qué significa construir algo propio, de dónde viene la pasión por los detalles. Íntimo y real.</div>
+          <div class="dia-canal">Instagram Reels + TikTok</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 8</div>
+          <div class="dia-content">Showcase de segundo proyecto anterior — resultado final + dato de impacto. "X personas vivieron esto." Énfasis en la escala.</div>
+          <div class="dia-canal">Instagram + LinkedIn</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 9</div>
+          <div class="dia-content">"La historia que nadie vio" — anécdota real de un evento pasado: algo que salió mal, cómo lo resolvieron en minutos. Storytelling en cámara o en texto.</div>
+          <div class="dia-canal">Instagram Reels + TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semana">
+      <div class="semana-label">Semana 4 — Cierre y comunidad</div>
+      <div class="dias">
+        <div class="dia">
+          <div class="dia-name">Publicación 10</div>
+          <div class="dia-content">"Hablemos de..." — Segundo episodio del mes. Breakdown técnico: analizan la producción de un evento famoso. ¿Qué los impresionó? ¿Qué harían diferente?</div>
+          <div class="dia-canal">Instagram Reels + TikTok + YouTube</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 11</div>
+          <div class="dia-content">Tercer proyecto anterior — enfoque en el cliente y el impacto generado. "Cada proyecto empieza con una visión del cliente. Nuestro trabajo es hacerla real."</div>
+          <div class="dia-canal">Instagram carrusel + LinkedIn</div>
+        </div>
+        <div class="dia">
+          <div class="dia-name">Publicación 12</div>
+          <div class="dia-content">Cierre del mes — video corto del equipo reflexionando: qué significa para ellos crear experiencias. Pregunta a la comunidad: ¿cuál fue la mejor experiencia que viviste?</div>
+          <div class="dia-canal">Instagram Reels + TikTok + Stories</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROCESO DE TRABAJO -->
+<section>
+  <div class="container">
+    <span class="label">Cómo trabajamos</span>
+    <h2>El proceso,<br>mes a mes.</h2>
+    <div class="proceso-steps" style="margin-top:3rem">
+      <div class="step">
+        <div class="step-num">SEMANA 1</div>
+        <div>
+          <h3>Planeación del mes</h3>
+          <p>Revisamos los eventos programados, definimos los temas de "Hablemos de..." y construimos el calendario editorial completo. Nada se improvisa.</p>
+          <span class="step-badge">Entregable: calendario mensual aprobado</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">CONTINUO</div>
+        <div>
+          <h3>Scripts y dirección</h3>
+          <p>Redacto los guiones para cada episodio de la serie y las indicaciones creativas para el equipo de foto/video en los eventos. Dirijo las grabaciones en oficina.</p>
+          <span class="step-badge">Entregable: scripts aprobados + briefs de evento</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">POST-EVENTO</div>
+        <div>
+          <h3>Edición y publicación</h3>
+          <p>Recibo el material del fotógrafo/videógrafo, edito las piezas adaptadas a cada canal y publico con copies estratégicos. Gestión completa.</p>
+          <span class="step-badge">Entregable: piezas publicadas + reportes de alcance</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">CIERRE MES</div>
+        <div>
+          <h3>Reporte y ajuste de estrategia</h3>
+          <p>Analizamos qué funcionó, qué no, y ajustamos el enfoque del siguiente mes. La estrategia es un documento vivo, no un plan estático.</p>
+          <span class="step-badge">Entregable: reporte de métricas + propuesta siguiente mes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- INVERSIÓN -->
+<section>
+  <div class="container">
+    <span class="label">Inversión</span>
+    <h2>Una entrada justa.<br>Un servicio completo.</h2>
+    <div class="pricing-wrap">
+      <div class="plan">
+        <span class="plan-tag">Meses 1, 2 y 3 · Período de arranque</span>
+        <div class="plan-name">Arrancamos juntos</div>
+        <div class="plan-price">$8,500</div>
+        <div class="plan-period">MXN por mes · 3 meses</div>
+        <ul class="plan-features">
+          <li>Estrategia y calendario mensual</li>
+          <li>3 publicaciones semanales en todos los canales</li>
+          <li>1 episodio de "Hablemos de..." al mes</li>
+          <li>Scripts + dirección + edición</li>
+          <li>Brief para foto/video de eventos</li>
+          <li>Gestión completa de redes sociales</li>
+          <li>Pauta publicitaria en redes sociales</li>
+          <li>Reporte de resultados al final del período</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <span class="plan-tag">Mes 4 en adelante · Servicio completo</span>
+        <div class="plan-name">Ritmo y posicionamiento</div>
+        <div class="plan-price">$10,000</div>
+        <div class="plan-period">MXN por mes · renovación mensual</div>
+        <ul class="plan-features">
+          <li>Todo lo del período de arranque</li>
+          <li>2 episodios de "Hablemos de..." al mes</li>
+          <li>Estrategia de pauta ajustada según resultados</li>
+          <li>Reporte mensual detallado de métricas</li>
+          <li>Sesión mensual de revisión y planeación</li>
+        </ul>
+      </div>
+    </div>
+    <div class="price-note" style="margin-top:1.5rem">
+      <p>Los primeros tres meses son el momento de conocernos, afinar el tono y construir una base sólida juntos. A partir del mes 4 escalamos con todo lo aprendido.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MÉTRICAS -->
+<section>
+  <div class="container">
+    <span class="label">Cómo medimos el éxito</span>
+    <h2>Sin métricas de vanidad.<br>Solo lo que importa.</h2>
+    <div class="metricas-grid">
+      <div class="metrica">
+        <span class="metrica-periodo">Meses 1–3</span>
+        <h3>Establecer presencia</h3>
+        <ul>
+          <li>Crecimiento de seguidores en todas las plataformas</li>
+          <li>Tasa de engagement por publicación</li>
+          <li>Alcance orgánico semanal</li>
+          <li>Vistas promedio en Reels y TikTok</li>
+        </ul>
+      </div>
+      <div class="metrica">
+        <span class="metrica-periodo">Mes 4–5</span>
+        <h3>Construir autoridad</h3>
+        <ul>
+          <li>Saves y shares (señal de valor real)</li>
+          <li>Visitas al perfil desde contenido</li>
+          <li>Crecimiento de audiencia en LinkedIn</li>
+          <li>Menciones y etiquetas espontáneas</li>
+        </ul>
+      </div>
+      <div class="metrica">
+        <span class="metrica-periodo">Mes 5+</span>
+        <h3>Generar negocio</h3>
+        <ul>
+          <li>Mensajes directos de prospectos</li>
+          <li>Solicitudes de cotización atribuibles a redes</li>
+          <li>Posicionamiento en búsquedas de industria</li>
+          <li>Referencias que mencionan el contenido</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CIERRE -->
+<section class="cierre">
+  <div class="container">
+    <span class="label">El siguiente paso</span>
+    <h2>Xperience ya hace<br>el mejor trabajo.<br>Es hora de que se sepa.</h2>
+    <p>Esta propuesta está lista para arrancar. Si tienen preguntas, ajustes o quieren afinar algún detalle, con gusto lo conversamos.</p>
+    <div class="cierre-contact">
+      <div class="contact-item">
+        <span>Disponibilidad</span>
+        <strong>Inmediata</strong>
+      </div>
+      <div class="contact-item">
+        <span>Duración mínima</span>
+        <strong>3 meses</strong>
+      </div>
+      <div class="contact-item">
+        <span>Renovación</span>
+        <strong>Mensual</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
